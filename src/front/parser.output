@@ -1,0 +1,254 @@
+State 13 conflicts: 4 shift/reduce
+State 14 conflicts: 4 shift/reduce
+State 15 conflicts: 4 shift/reduce
+State 16 conflicts: 4 shift/reduce
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: %empty
+    2        | program expr '\n'
+
+    3 expr: NUMBER
+    4     | expr '+' expr
+    5     | expr '-' expr
+    6     | expr '*' expr
+    7     | expr '/' expr
+    8     | '(' expr ')'
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '\n' (10) 2
+    '(' (40) 8
+    ')' (41) 8
+    '*' (42) 6
+    '+' (43) 4
+    '-' (45) 5
+    '/' (47) 7
+    error (256)
+    NUMBER (258) 3
+
+
+Nonterminals, with rules where they appear
+
+    $accept (11)
+        on left: 0
+    program (12)
+        on left: 1 2
+        on right: 0 2
+    expr (13)
+        on left: 3 4 5 6 7 8
+        on right: 2 4 5 6 7 8
+
+
+State 0
+
+    0 $accept: . program $end
+
+    $default  reduce using rule 1 (program)
+
+    program  go to state 1
+
+
+State 1
+
+    0 $accept: program . $end
+    2 program: program . expr '\n'
+
+    $end    shift, and go to state 2
+    NUMBER  shift, and go to state 3
+    '('     shift, and go to state 4
+
+    expr  go to state 5
+
+
+State 2
+
+    0 $accept: program $end .
+
+    $default  accept
+
+
+State 3
+
+    3 expr: NUMBER .
+
+    $default  reduce using rule 3 (expr)
+
+
+State 4
+
+    8 expr: '(' . expr ')'
+
+    NUMBER  shift, and go to state 3
+    '('     shift, and go to state 4
+
+    expr  go to state 6
+
+
+State 5
+
+    2 program: program expr . '\n'
+    4 expr: expr . '+' expr
+    5     | expr . '-' expr
+    6     | expr . '*' expr
+    7     | expr . '/' expr
+
+    '\n'  shift, and go to state 7
+    '+'   shift, and go to state 8
+    '-'   shift, and go to state 9
+    '*'   shift, and go to state 10
+    '/'   shift, and go to state 11
+
+
+State 6
+
+    4 expr: expr . '+' expr
+    5     | expr . '-' expr
+    6     | expr . '*' expr
+    7     | expr . '/' expr
+    8     | '(' expr . ')'
+
+    '+'  shift, and go to state 8
+    '-'  shift, and go to state 9
+    '*'  shift, and go to state 10
+    '/'  shift, and go to state 11
+    ')'  shift, and go to state 12
+
+
+State 7
+
+    2 program: program expr '\n' .
+
+    $default  reduce using rule 2 (program)
+
+
+State 8
+
+    4 expr: expr '+' . expr
+
+    NUMBER  shift, and go to state 3
+    '('     shift, and go to state 4
+
+    expr  go to state 13
+
+
+State 9
+
+    5 expr: expr '-' . expr
+
+    NUMBER  shift, and go to state 3
+    '('     shift, and go to state 4
+
+    expr  go to state 14
+
+
+State 10
+
+    6 expr: expr '*' . expr
+
+    NUMBER  shift, and go to state 3
+    '('     shift, and go to state 4
+
+    expr  go to state 15
+
+
+State 11
+
+    7 expr: expr '/' . expr
+
+    NUMBER  shift, and go to state 3
+    '('     shift, and go to state 4
+
+    expr  go to state 16
+
+
+State 12
+
+    8 expr: '(' expr ')' .
+
+    $default  reduce using rule 8 (expr)
+
+
+State 13
+
+    4 expr: expr . '+' expr
+    4     | expr '+' expr .
+    5     | expr . '-' expr
+    6     | expr . '*' expr
+    7     | expr . '/' expr
+
+    '+'  shift, and go to state 8
+    '-'  shift, and go to state 9
+    '*'  shift, and go to state 10
+    '/'  shift, and go to state 11
+
+    '+'       [reduce using rule 4 (expr)]
+    '-'       [reduce using rule 4 (expr)]
+    '*'       [reduce using rule 4 (expr)]
+    '/'       [reduce using rule 4 (expr)]
+    $default  reduce using rule 4 (expr)
+
+
+State 14
+
+    4 expr: expr . '+' expr
+    5     | expr . '-' expr
+    5     | expr '-' expr .
+    6     | expr . '*' expr
+    7     | expr . '/' expr
+
+    '+'  shift, and go to state 8
+    '-'  shift, and go to state 9
+    '*'  shift, and go to state 10
+    '/'  shift, and go to state 11
+
+    '+'       [reduce using rule 5 (expr)]
+    '-'       [reduce using rule 5 (expr)]
+    '*'       [reduce using rule 5 (expr)]
+    '/'       [reduce using rule 5 (expr)]
+    $default  reduce using rule 5 (expr)
+
+
+State 15
+
+    4 expr: expr . '+' expr
+    5     | expr . '-' expr
+    6     | expr . '*' expr
+    6     | expr '*' expr .
+    7     | expr . '/' expr
+
+    '+'  shift, and go to state 8
+    '-'  shift, and go to state 9
+    '*'  shift, and go to state 10
+    '/'  shift, and go to state 11
+
+    '+'       [reduce using rule 6 (expr)]
+    '-'       [reduce using rule 6 (expr)]
+    '*'       [reduce using rule 6 (expr)]
+    '/'       [reduce using rule 6 (expr)]
+    $default  reduce using rule 6 (expr)
+
+
+State 16
+
+    4 expr: expr . '+' expr
+    5     | expr . '-' expr
+    6     | expr . '*' expr
+    7     | expr . '/' expr
+    7     | expr '/' expr .
+
+    '+'  shift, and go to state 8
+    '-'  shift, and go to state 9
+    '*'  shift, and go to state 10
+    '/'  shift, and go to state 11
+
+    '+'       [reduce using rule 7 (expr)]
+    '-'       [reduce using rule 7 (expr)]
+    '*'       [reduce using rule 7 (expr)]
+    '/'       [reduce using rule 7 (expr)]
+    $default  reduce using rule 7 (expr)

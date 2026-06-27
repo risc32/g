@@ -1,0 +1,2 @@
+fasm test.asm
+test
